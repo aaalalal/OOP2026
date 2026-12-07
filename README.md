@@ -544,8 +544,8 @@ public class Main {
 ![실행 결과](Homework/17.png)
 ![실행 결과](Homework/18.png)
 
-```
-## 15.2048게임
+
+## 15. 2048 게임
 ```c
 #include <ctype.h>
 #include <stdio.h>
