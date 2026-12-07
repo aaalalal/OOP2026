@@ -650,6 +650,7 @@ int main(void) {
     return 0;
 }
 ```
+![실행 결과](Homework/19.png)
 
 ![Homework_image](Homework/image.jpg)
 
