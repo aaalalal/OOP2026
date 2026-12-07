@@ -538,8 +538,79 @@ public class Main {
 }
 
 ```
-## 15. 2048게임
+![실행 결과](Homework/14.png)
+![실행 결과](Homework/15.png)
+![실행 결과](Homework/16.png)
+![실행 결과](Homework/17.png)
+![실행 결과](Homework/18.png)
+
+```
+## 15.2048게임
 ```c
+#include <ctype.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+#define N 4
+
+static int merge_line(int line[N]) {
+    int numbers[N], count = 0, write = 0, points = 0;
+    for (int i = 0; i < N; i++) {
+        if (line[i] != 0) numbers[count++] = line[i];
+    }
+    for (int i = 0; i < count; i++) {
+        int value = numbers[i];
+        if (i + 1 < count && value == numbers[i + 1]) {
+            value *= 2;
+            points += value;
+            i++;
+        }
+        line[write++] = value;
+    }
+    while (write < N) line[write++] = 0;
+    return points;
+}
+
+static int move(int board[N][N], char key, int *score) {
+    int changed = 0;
+    for (int n = 0; n < N; n++) {
+        int *cells[N], line[N];
+        for (int i = 0; i < N; i++) {
+            switch (key) {
+                case 'a': cells[i] = &board[n][i]; break;
+                case 'd': cells[i] = &board[n][N-1-i]; break;
+                case 'w': cells[i] = &board[i][n]; break;
+                case 's': cells[i] = &board[N-1-i][n]; break;
+                default: return 0;
+            }
+            line[i] = *cells[i];
+        }
+        *score += merge_line(line);
+        for (int i = 0; i < N; i++) {
+            if (*cells[i] != line[i]) changed = 1;
+            *cells[i] = line[i];
+        }
+    }
+    return changed;
+}
+
+static void add_tile(int board[N][N]) {
+    int *empty[N*N], count = 0;
+    for (int r = 0; r < N; r++)
+        for (int c = 0; c < N; c++)
+            if (board[r][c] == 0) empty[count++] = &board[r][c];
+    if (count > 0) {
+        int index = rand() % count;
+        *empty[index] = (rand() % 10 == 0) ? 4 : 2;
+    }
+}
+
+static int can_move(int board[N][N]) {
+    for (int r = 0; r < N; r++) {
+        for (int c = 0; c < N; c++) {
+            int value = board[r][c];
+            if (value == 0) return 1;
             if (r+1 < N && value == board[r+1][c]) return 1;
             if (c+1 < N && value == board[r][c+1]) return 1;
         }
@@ -579,11 +650,6 @@ int main(void) {
     return 0;
 }
 ```
-![실행 결과](Homework/14.png)
-![실행 결과](Homework/15.png)
-![실행 결과](Homework/16.png)
-![실행 결과](Homework/17.png)
-![실행 결과](Homework/18.png)
 
 ![Homework_image](Homework/image.jpg)
 
