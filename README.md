@@ -538,6 +538,47 @@ public class Main {
 }
 
 ```
+## 15. 2048게임
+```c
+            if (r+1 < N && value == board[r+1][c]) return 1;
+            if (c+1 < N && value == board[r][c+1]) return 1;
+        }
+    }
+    return 0;
+}
+
+int main(void) {
+    int board[N][N] = {0}, score = 0;
+    srand((unsigned)time(NULL));
+    add_tile(board);
+    add_tile(board);
+
+    while (1) {
+        int won = 0;
+        printf("\nScore: %d\n", score);
+        for (int r = 0; r < N; r++) {
+            for (int c = 0; c < N; c++) {
+                if (board[r][c] == 0) printf("%5s", ".");
+                else printf("%5d", board[r][c]);
+                if (board[r][c] == 2048) won = 1;
+            }
+            putchar('\n');
+        }
+        if (won) { puts("2048! You win!"); break; }
+        if (!can_move(board)) { puts("Game over!"); break; }
+
+        char input[80], key, extra;
+        printf("W/A/S/D + Enter (Q: quit)> ");
+        fflush(stdout);
+        if (!fgets(input, sizeof input, stdin)) break;
+        if (sscanf(input, " %c %c", &key, &extra) != 1) continue;
+        key = (char)tolower((unsigned char)key);
+        if (key == 'q') break;
+        if (move(board, key, &score)) add_tile(board);
+    }
+    return 0;
+}
+```
 ![실행 결과](Homework/14.png)
 ![실행 결과](Homework/15.png)
 ![실행 결과](Homework/16.png)
